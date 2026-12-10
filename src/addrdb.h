@@ -26,7 +26,7 @@ namespace seeder {
 // Minimum peer protocol version this seeder will report as "good" -
 // TreasureChest's own MIN_PEER_PROTO_VERSION (src/version.h). Keep these in
 // sync.
-inline constexpr int kRequireProtocolVersion = 170013;
+inline constexpr int kRequireProtocolVersion = 170015;
 
 class AddrStat {
 public:

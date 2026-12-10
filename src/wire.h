@@ -55,8 +55,8 @@ inline ChainParams GetChainParams(ChainNet net) {
 }
 
 // src/version.h
-inline constexpr int32_t kProtocolVersion = 170014;
-inline constexpr int32_t kMinPeerProtocolVersion = 170013;
+inline constexpr int32_t kProtocolVersion = 170016;
+inline constexpr int32_t kMinPeerProtocolVersion = 170015;
 // src/protocol.h: CAddress::nServices bit for a full node.
 inline constexpr uint64_t kNodeNetwork = 1;
 // A message's payload is bounded generously above any legitimate

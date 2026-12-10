@@ -17,11 +17,12 @@
 // written once regardless of how the socket was obtained.
 //
 // Every session speaks TLS 1.3, not plaintext: TreasureChest's net.cpp
-// enforces TLS on P2P connections by default (-tlsenforcement=true) and
-// closes the socket outright on a failed handshake, with no plaintext
-// fallback unless the peer is explicitly allowlisted on the *remote* end
-// via -plaintextpeer - not something this seeder can rely on for the
-// general network. Every bufferevent this crawler creates is therefore an
+// requires TLS on every P2P connection and closes the socket outright on a
+// failed handshake, with no general plaintext fallback - the only exception
+// is a peer explicitly allowlisted on the *remote* end via -plaintextpeer
+// (meant for an operator's own local/trusted pool software), not something
+// this seeder can rely on for the general network. Every bufferevent this
+// crawler creates is therefore an
 // OpenSSL-wrapped one (BUFFEREVENT_SSL_CONNECTING), for both the direct and
 // the proxied-dial path. Certificate validation is off (SSL_VERIFY_NONE),
 // matching pirated's own default (-tlsvalidate=false, and its
